@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0v36" fill="none" stroke="#00A86B" stroke-opacity=".13"/></pattern><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#17271c"/><stop offset="1" stop-color="#080A08"/></linearGradient></defs>
+  <rect width="900" height="600" fill="url(#bg)"/><rect width="900" height="600" fill="url(#grid)"/>
+  <circle cx="450" cy="286" r="175" fill="none" stroke="#00A86B" stroke-opacity=".22"/><circle cx="450" cy="286" r="128" fill="none" stroke="#00A86B" stroke-opacity=".38"/>
+  <path d="M450 62v448M226 286h448M292 128l316 316m0-316L292 444" stroke="#00A86B" stroke-opacity=".18"/>
+  <circle cx="450" cy="286" r="6" fill="#00A86B"/><text x="450" y="545" fill="#cde5d3" font-family="monospace" font-size="13" letter-spacing="4" text-anchor="middle">LOGIC GATES · ADD SCREENSHOTS</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#17271c"/><stop offset="1" stop-color="#080A08"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="#00A86B" stroke-opacity=".1"/></pattern></defs>
+  <rect width="800" height="520" fill="url(#bg)"/><rect width="800" height="520" fill="url(#grid)"/>
+  <path d="M400 102v75m0 0-96 67m96-67 96 67m-192 0v99m192-99v99" fill="none" stroke="#52775d" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="400" cy="99" r="25" fill="#00A86B"/><circle cx="304" cy="244" r="19" fill="#52775d"/><circle cx="496" cy="244" r="19" fill="#52775d"/>
+  <rect x="340" y="254" width="120" height="103" rx="15" fill="#14532D"/><circle cx="376" cy="294" r="8" fill="#111511"/><circle cx="424" cy="294" r="8" fill="#111511"/><path d="M380 327h40" stroke="#111511" stroke-width="5" stroke-linecap="round"/>
+  <path d="M360 357v37m80-37v37m-116 1h32m80 0h32" stroke="#52775d" stroke-width="12" stroke-linecap="round"/>
+  <text x="400" y="464" fill="#d5d8ca" font-family="monospace" font-size="12" letter-spacing="3" text-anchor="middle">ROBOTICS · ADD YOUR PHOTOS</text>
+</svg>

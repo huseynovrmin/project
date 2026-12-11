@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#17271c"/><stop offset="1" stop-color="#080A08"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#78d7a4" fill-opacity=".2"/></pattern></defs>
+  <rect width="800" height="520" fill="url(#bg)"/><rect width="800" height="520" fill="url(#dots)"/>
+  <rect x="166" y="126" width="468" height="268" rx="7" fill="#111511" stroke="#14532D"/>
+  <path d="M166 159h468" stroke="#26332a"/><circle cx="188" cy="143" r="4" fill="#00A86B"/><circle cx="204" cy="143" r="4" fill="#52775d"/><circle cx="220" cy="143" r="4" fill="#52775d"/>
+  <text x="220" y="227" fill="#78d7a4" font-family="monospace" font-size="29">&lt;code&gt;</text><path d="m368 212-24 18 24 18m46-36 24 18-24 18m-16-48-20 62" fill="none" stroke="#e4e6d9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="339" fill="#959a8b" font-family="monospace" font-size="12" letter-spacing="3" text-anchor="middle">HOUR OF CODE · ADD YOUR SCREENSHOT</text>
+</svg>

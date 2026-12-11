@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080A08">
+  <meta name="description" content="Play Ramin's Journey, a green pixel-art platform game that reveals Ramin Huseynov's education, achievement, and interests.">
+  <title>About — Ramin Huseynov</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/journey-game.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Ramin Huseynov, home"><img src="images/mark.svg" alt="" width="30" height="30"><span>RH<span class="brand-dot">.</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="about.html" aria-current="page">About</a><a href="projects.html">Projects</a>
+      <a class="nav-github" href="https://github.com/" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="inner-hero page-shell">
+      <p class="eyebrow"><span class="status-dot"></span> THE PERSON BEHIND THE WORK</p>
+      <div class="inner-hero-row"><h1>Ramin’s<br><em>Journey.</em></h1><span class="about-portrait-wrap"><img class="about-portrait" src="images/ramin.jpeg" alt="Ramin Huseynov"></span><p class="inner-lede">A playable profile. Run, jump, and collect your way through the milestones that shaped me.</p></div>
+    </section>
+
+    <section class="journey page-shell" id="journey-game">
+      <div class="journey-intro">
+        <div><p class="eyebrow"><span class="status-dot"></span> INTERACTIVE PROFILE / 01—04</p><h2>Play to reveal<br><em>the milestones.</em></h2></div>
+        <p>Each level holds a part of my story. Reach the exit to unlock it. Collect data shards along the way for bonus points.</p>
+      </div>
+      <div class="journey-progress" aria-label="Profile unlock progress">
+        <div class="journey-progress-label"><span>PROFILE DATA</span><strong><span id="journey-unlocked-count">0</span> / 4 LEVELS</strong></div>
+        <div class="journey-progress-track"><span id="journey-progress-fill"></span></div>
+        <div class="journey-stage-markers" aria-hidden="true"><span data-stage-marker>EDUCATION</span><span data-stage-marker>ACHIEVEMENT</span><span data-stage-marker>SPORTS</span><span data-stage-marker>INTERESTS</span></div>
+      </div>
+      <div class="journey-hud" aria-label="Game status">
+        <div><small>LEVEL</small><strong id="journey-level">READY</strong></div>
+        <div><small>SCORE</small><strong id="journey-score">0000</strong></div>
+        <div><small>SHARDS</small><strong id="journey-shards">0</strong></div>
+        <div class="journey-hud-actions">
+          <button type="button" class="journey-utility" id="journey-sound" aria-pressed="false">SOUND: OFF</button>
+          <button type="button" class="journey-utility" id="journey-restart">RESTART</button>
+        </div>
+      </div>
+      <div class="journey-game-frame">
+        <canvas id="journey-canvas" width="960" height="420" tabindex="0" aria-label="Ramin's Journey platform game. Use arrow keys or WASD to move and jump over hazards, collect green shards, and reach the exit."></canvas>
+        <div class="journey-screen journey-screen-intro" data-game-screen="intro">
+          <span class="journey-screen-kicker">A PERSONAL PLATFORMER</span>
+          <h3>RAMIN’S<br><em>JOURNEY</em></h3>
+          <p>Four stages. One profile to uncover.<br>Collect shards and find the exit.</p>
+          <button class="journey-primary" id="journey-start" type="button">START GAME <span aria-hidden="true">→</span></button>
+          <small>MOVE: WASD / ARROWS <b>·</b> JUMP: W / ↑ / SPACE</small>
+        </div>
+        <div class="journey-screen journey-screen-result" data-game-screen="result" hidden role="status" aria-live="polite">
+          <span class="journey-screen-kicker" id="journey-result-kicker">LEVEL COMPLETE</span>
+          <h3 id="journey-result-title">DATA UNLOCKED</h3>
+          <div class="journey-result-facts" id="journey-result-facts"></div>
+          <div class="journey-final-profile" id="journey-final-profile" hidden>
+            <img src="images/ramin.jpeg" alt="Ramin Huseynov">
+            <p>Ramin Huseynov<br><span>EAPP student · ADA University</span></p>
+          </div>
+          <button class="journey-primary" id="journey-continue" type="button">CONTINUE <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="journey-game-controls">
+        <p id="journey-status" aria-live="polite">Start the game when you’re ready.</p>
+        <div class="journey-touch-controls" aria-label="Touch controls">
+          <button type="button" data-touch="left" aria-label="Move left">←</button>
+          <button type="button" data-touch="right" aria-label="Move right">→</button>
+          <button type="button" data-touch="jump" aria-label="Jump">JUMP <span aria-hidden="true">↑</span></button>
+        </div>
+      </div>
+      <section class="journey-unlocks" aria-live="polite" aria-label="Unlocked profile information">
+        <div class="journey-unlocks-heading"><p class="eyebrow">FIELD NOTES</p><h2>Profile intel</h2></div>
+        <div class="journey-unlock-list" id="journey-unlock-list">
+          <p class="journey-lock-hint">Complete a level to decrypt its profile data. Your discoveries will collect here.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer page-shell">
+    <a class="footer-mark" href="index.html">RH<span>.</span></a><p>Made with curiosity <span aria-hidden="true">✳</span> in Baku.</p>
+    <div class="footer-links"><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a><a href="mailto:your.email@example.com">Email ↗</a><span>© <span data-year>2026</span> RAMIN HUSEYNOV</span></div>
+  </footer>
+  <script src="js/main.js" defer></script>
+  <script src="js/journey-game.js" defer></script>
+</body>
+</html>

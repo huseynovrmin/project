@@ -34,40 +34,81 @@
     <section class="journey page-shell" id="journey-game">
       <div class="journey-intro">
         <div><p class="eyebrow"><span class="status-dot"></span> INTERACTIVE PROFILE / 01—04</p><h2>Play to reveal<br><em>the milestones.</em></h2></div>
-        <p>Each level holds a part of my story. Reach the exit to unlock it. Collect data shards along the way for bonus points.</p>
+        <p>Each world holds a part of my story. Reach the exit to unlock it. Collect glowing coins for bonus points and look out for a hidden signal.</p>
       </div>
       <div class="journey-progress" aria-label="Profile unlock progress">
-        <div class="journey-progress-label"><span>PROFILE DATA</span><strong><span id="journey-unlocked-count">0</span> / 4 LEVELS</strong></div>
+        <div class="journey-progress-label"><span>PROFILE DATA <span id="journey-save-status" aria-live="polite"></span></span><strong><span id="journey-unlocked-count">0</span> / 4 LEVELS</strong></div>
         <div class="journey-progress-track"><span id="journey-progress-fill"></span></div>
         <div class="journey-stage-markers" aria-hidden="true"><span data-stage-marker>EDUCATION</span><span data-stage-marker>ACHIEVEMENT</span><span data-stage-marker>SPORTS</span><span data-stage-marker>INTERESTS</span></div>
       </div>
       <div class="journey-hud" aria-label="Game status">
         <div><small>LEVEL</small><strong id="journey-level">READY</strong></div>
         <div><small>SCORE</small><strong id="journey-score">0000</strong></div>
-        <div><small>SHARDS</small><strong id="journey-shards">0</strong></div>
+        <div><small>BEST</small><strong id="journey-best">00000</strong></div>
+        <div><small>COINS</small><strong id="journey-coins">0</strong></div>
+        <div><small>VITALITY</small><strong id="journey-health" aria-label="3 lives">● ● ●</strong></div>
         <div class="journey-hud-actions">
           <button type="button" class="journey-utility" id="journey-sound" aria-pressed="false">SOUND: OFF</button>
-          <button type="button" class="journey-utility" id="journey-restart">RESTART</button>
+          <button type="button" class="journey-utility" id="journey-pause" disabled>PAUSE</button>
+          <button type="button" class="journey-utility" id="journey-restart" disabled>RESTART</button>
         </div>
       </div>
       <div class="journey-game-frame">
-        <canvas id="journey-canvas" width="960" height="420" tabindex="0" aria-label="Ramin's Journey platform game. Use arrow keys or WASD to move and jump over hazards, collect green shards, and reach the exit."></canvas>
-        <div class="journey-screen journey-screen-intro" data-game-screen="intro">
-          <span class="journey-screen-kicker">A PERSONAL PLATFORMER</span>
+        <canvas id="journey-canvas" width="960" height="420" tabindex="0" aria-label="Ramin's Journey platform game. Use arrow keys or WASD to move and jump over hazards, collect coins, and reach the exit."></canvas>
+        <div class="journey-screen journey-screen-menu" data-game-screen="menu">
+          <span class="journey-screen-kicker">A PERSONAL PIXEL ADVENTURE · BAKU, AZ</span>
           <h3>RAMIN’S<br><em>JOURNEY</em></h3>
-          <p>Four stages. One profile to uncover.<br>Collect shards and find the exit.</p>
-          <button class="journey-primary" id="journey-start" type="button">START GAME <span aria-hidden="true">→</span></button>
-          <small>MOVE: WASD / ARROWS <b>·</b> JUMP: W / ↑ / SPACE</small>
+          <p>Four worlds. One story waiting beyond the next jump.</p>
+          <div class="journey-menu-actions">
+            <button class="journey-primary" id="journey-start" type="button">START GAME <span aria-hidden="true">→</span></button>
+            <button class="journey-secondary" id="journey-continue" type="button">CONTINUE <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="journey-menu-links">
+            <button class="journey-text-button" id="journey-open-levels" type="button">SELECT LEVEL</button>
+            <button class="journey-text-button" id="journey-open-instructions" type="button">HOW TO PLAY</button>
+          </div>
+          <small>MOVE: WASD / ARROWS <b>·</b> JUMP: W / ↑ / SPACE <b>·</b> PAUSE: ESC</small>
+        </div>
+        <div class="journey-screen journey-screen-panel" data-game-screen="level-select" hidden>
+          <span class="journey-screen-kicker">CHAPTER SELECT</span>
+          <h3>Choose your<br><em>next world.</em></h3>
+          <div class="journey-level-grid" id="journey-level-grid"></div>
+          <button class="journey-text-button" data-return-menu type="button">BACK TO MENU</button>
+        </div>
+        <div class="journey-screen journey-screen-panel" data-game-screen="instructions" hidden>
+          <span class="journey-screen-kicker">FIELD GUIDE · CONTROLS</span>
+          <h3>Learn the<br><em>rhythm.</em></h3>
+          <div class="journey-instruction-grid">
+            <p><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd><span>Move through each world</span></p>
+            <p><kbd>↑</kbd> / <kbd>W</kbd> / <kbd>SPACE</kbd><span>Jump. Hold a little longer for a higher arc.</span></p>
+            <p><kbd>ESC</kbd><span>Pause or return to the adventure</span></p>
+            <p><b>◆</b><span>Collect coins for points; find the hidden signal in the final world.</span></p>
+          </div>
+          <button class="journey-secondary" data-return-menu type="button">BACK TO MENU</button>
+        </div>
+        <div class="journey-screen journey-screen-panel" data-game-screen="pause" hidden>
+          <span class="journey-screen-kicker">RUN PAUSED</span>
+          <h3>Catch your<br><em>breath.</em></h3>
+          <div class="journey-menu-actions">
+            <button class="journey-primary" id="journey-resume" type="button">RESUME <span aria-hidden="true">→</span></button>
+            <button class="journey-secondary" id="journey-pause-restart" type="button">RESTART WORLD</button>
+          </div>
+          <button class="journey-text-button" id="journey-pause-menu" type="button">QUIT TO MENU</button>
         </div>
         <div class="journey-screen journey-screen-result" data-game-screen="result" hidden role="status" aria-live="polite">
           <span class="journey-screen-kicker" id="journey-result-kicker">LEVEL COMPLETE</span>
           <h3 id="journey-result-title">DATA UNLOCKED</h3>
           <div class="journey-result-facts" id="journey-result-facts"></div>
+          <div class="journey-secret-note" id="journey-secret-note" hidden>SECRET SIGNAL · I actively practice MMA — I don’t only follow UFC; I train too.</div>
           <div class="journey-final-profile" id="journey-final-profile" hidden>
             <img src="images/ramin.jpeg" alt="Ramin Huseynov">
-            <p>Ramin Huseynov<br><span>EAPP student · ADA University</span></p>
+            <div><strong>Ramin Huseynov</strong><span>EAPP student · ADA University</span></div>
           </div>
-          <button class="journey-primary" id="journey-continue" type="button">CONTINUE <span aria-hidden="true">→</span></button>
+          <div class="journey-result-actions">
+            <button class="journey-primary" id="journey-result-continue" type="button">NEXT WORLD <span aria-hidden="true">→</span></button>
+            <button class="journey-secondary" id="journey-result-replay" type="button">REPLAY WORLD</button>
+            <button class="journey-text-button" id="journey-result-menu" type="button">MAIN MENU</button>
+          </div>
         </div>
       </div>
       <div class="journey-game-controls">

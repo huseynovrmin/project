@@ -32,7 +32,7 @@ portfolio/
 
 - HTML5, CSS3, and vanilla JavaScript
 - Responsive layouts, keyboard-accessible navigation, reduced-motion support, and semantic page structure
-- A custom vanilla JavaScript platformer on the About page, with keyboard/touch controls, collectible shards, and profile information unlocked by completing four stages
+- A custom vanilla JavaScript platformer on the About page, with four distinct worlds, moving platforms, checkpoints, coins, lives, keyboard/touch controls, and saved profile unlocks
 - Local SVG placeholder artwork; Google Fonts are an optional external font enhancement
 - No build step, framework, or package installation required
 
@@ -45,7 +45,7 @@ portfolio/
 5. Add accurate Hour of Code and Robotics details, photos, and technologies.
 6. Update each page’s title and description if your name or focus changes.
 
-The About page includes “Ramin’s Journey,” a playable platformer. Use the arrow keys or WASD to move, and Up, W, or Space to jump. On mobile, use the on-screen arrows and Jump button. Collect green shards for points, avoid hazards, and reach each exit to unlock profile information. Sound effects are optional and off by default.
+The About page includes “Ramin’s Journey,” a playable platformer. Use the arrow keys or A/D to move, and Up, W, or Space to jump. Press Escape or use the Pause button to pause. On mobile, use the on-screen arrows and Jump button. Collect coins, use checkpoints, avoid hazards, and reach each exit to unlock profile information. The level menu and completed profile data are saved in local storage; sound effects are optional and off by default. A hidden signal in the final world unlocks an extra profile note.
 
 ## Run locally
 
